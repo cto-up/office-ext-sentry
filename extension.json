@@ -1,0 +1,99 @@
+{
+  "$schema": "./node_modules/office-ext/schema/extension.json",
+  "id": "com.ctoup.sentry",
+  "prefix": "ctoup_sentry",
+  "version": "1.0.0",
+  "name": { "en": "Sentry links", "fr": "Liens Sentry" },
+  "description": {
+    "en": "Links to Sentry issues show their title, state and person.",
+    "fr": "Les liens vers les tickets Sentry affichent leur titre, leur état et leur personne."
+  },
+  "author": "CTO UP",
+  "icon": "link",
+  "gets": [
+    {
+      "en": "A Sentry link in a card, a page or a message says what it leads to",
+      "fr": "Un lien Sentry dans une carte, une page ou un message dit où il mène"
+    },
+    {
+      "en": "The search finds the issues of your Sentry",
+      "fr": "La recherche trouve les tickets de votre Sentry"
+    },
+    {
+      "en": "With a key of their own, each person sees only what they may see",
+      "fr": "Avec sa propre clé, chacun ne voit que ce qu'il peut voir"
+    }
+  ],
+  "category": "connect",
+  "keepsAboutPeople": {
+    "en": "Nothing. Office asks Sentry, and the maker of this extension receives nothing.",
+    "fr": "Rien. Office interroge Sentry, et la personne qui a fait cette extension ne reçoit rien."
+  },
+  "pictures": [
+    {
+      "file": "pictures/sentry-links.png",
+      "alt": {
+        "en": "Two Sentry links in a chat, each with its title and its state",
+        "fr": "Deux liens Sentry dans une discussion, chacun avec son titre et son état"
+      }
+    }
+  ],
+  "source": "https://github.com/cto-up/office-ext-sentry",
+  "provides": {
+    "links": [
+      {
+        "key": "ctoup_sentry_tool",
+        "tool": "Sentry",
+        "hosts": ["sentry.io"],
+        "address": "https://sentry.io/api/0/organizations/{org}",
+        "asks": [
+          { "key": "org", "label": { "en": "Organization in the address", "fr": "Organisation dans l'adresse" } }
+        ],
+        "access": {
+          "kind": "bearer",
+          "personal": true,
+          "createAt": "https://sentry.io/settings/account/api/auth-tokens/"
+        },
+        "check": "/issues/?limit=1",
+        "kinds": [
+          {
+            "key": "issue",
+            "name": { "en": "Issues", "fr": "Tickets" },
+            "links": [
+              "https://{site}.sentry.io/issues/{id}",
+              "https://{site}.sentry.io/issues/{id}/",
+              "https://{site}.sentry.io/issues/{id}/{rest+}"
+            ],
+            "read": {
+              "path": "/issues/{id}/",
+              "map": {
+                "id": "$.shortId",
+                "title": "$.title",
+                "state": "$.status",
+                "person": "$.assignedTo.name",
+                "updated": "$.lastSeen",
+                "url": "$.permalink"
+              }
+            },
+            "fields": [
+              { "label": { "en": "Level", "fr": "Niveau" }, "path": "$.level", "type": "text" },
+              { "label": { "en": "Priority", "fr": "Priorité" }, "path": "$.priority", "type": "text" },
+              { "label": { "en": "Project", "fr": "Projet" }, "path": "$.project.name", "type": "text" },
+              { "label": { "en": "Events", "fr": "Événements" }, "path": "$.count", "type": "number" },
+              { "label": { "en": "First seen", "fr": "Vu d'abord" }, "path": "$.firstSeen", "type": "date" }
+            ],
+            "search": {
+              "path": "/issues/",
+              "query": { "query": "{q}", "limit": "20" },
+              "items": "$"
+            },
+            "presets": [
+              { "label": { "en": "Assigned to me", "fr": "Assignés à moi" }, "q": "is:unresolved assigned:me" },
+              { "label": { "en": "Not resolved", "fr": "Non résolus" }, "q": "is:unresolved" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

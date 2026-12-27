@@ -1,0 +1,17 @@
+{
+  "name": "office-ext-sentry",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "office-ext dev",
+    "test": "node --test test/*.test.mjs && office-ext check --catalog",
+    "check": "office-ext check --catalog",
+    "pack": "office-ext pack",
+    "submit": "office-ext submit"
+  },
+  "devDependencies": {
+    "office-ext": "^0.2.1"
+  }
+}
