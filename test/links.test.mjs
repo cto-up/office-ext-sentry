@@ -72,3 +72,5 @@ test("a key goes to Sentry alone, and at most 20 issues are asked", () => {
   assert.equal(new URL(tool.address).hostname, "sentry.io");
   assert.equal(issue.search.query.limit, "20");
 });
+
+test("an issue is a ticket", () => assert.equal(issue.is, "ticket"));

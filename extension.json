@@ -2,7 +2,7 @@
   "$schema": "./node_modules/office-ext/schema/extension.json",
   "id": "com.ctoup.sentry",
   "prefix": "ctoup_sentry",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": { "en": "Sentry links", "fr": "Liens Sentry" },
   "description": {
     "en": "Links to Sentry issues show their title, state and person.",
@@ -59,6 +59,7 @@
           {
             "key": "issue",
             "name": { "en": "Issues", "fr": "Tickets" },
+            "is": "ticket",
             "links": [
               "https://{site}.sentry.io/issues/{id}",
               "https://{site}.sentry.io/issues/{id}/",
